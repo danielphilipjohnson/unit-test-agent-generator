@@ -44,10 +44,14 @@ def run_fix_loop(
     completions = [completion]
     verify = verify_fn(test)
     depth = 0
-    while not verify.green and depth < cfg.k:
+    stalled = False
+    while not verify.green and depth < cfg.k and not stalled:
         depth += 1
+        previous = test
         test, completion = fix_test(adapter, cfg, file, test, verify.error_log)
         completions.append(completion)
+        if test == previous:
+            stalled = True
         verify = verify_fn(test)
     green = verify.green
     return FixLoopResult(
@@ -56,5 +60,5 @@ def run_fix_loop(
         final_test=test,
         final_verify=verify,
         completions=completions,
-        failure_category=categorize(verify, green, exhausted=not green),
+        failure_category="budget_exhausted" if stalled and not green else categorize(verify, green, exhausted=not green),
     )

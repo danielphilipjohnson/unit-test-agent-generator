@@ -115,6 +115,29 @@ def test_fixloop_green_first_try(tmp_path):
     assert loop.green and loop.attempts == 0 and loop.failure_category == "none"
 
 
+def test_fixloop_stalled_output_guard(tmp_path):
+    cfg = _cfg(tmp_path)
+    adapter = FakeAdapter(cfg.models[0])  # always returns the same output
+    failing = VerifyResult(False, True, True, error_log="lint")
+    loop = run_fix_loop(adapter, cfg, "server/src/x.ts", "src", lambda t: failing)
+    assert not loop.green and loop.attempts == 1 and adapter.calls == 2
+    assert loop.failure_category == "budget_exhausted"
+
+
+def test_repro_checks(tmp_path):
+    from harness.repro import check_reproducibility, judge_drift_check
+
+    cfg = _cfg(tmp_path)
+    out = tmp_path / "r.csv"
+    append_result(out, {"target_revision": "abc", "prompt_version": "v1", "k": 3, "file": "server/src/x.ts", "model": "m"})
+    assert check_reproducibility(cfg, out) == []
+    append_result(out, {"target_revision": "different", "prompt_version": "v1", "k": 3, "file": "server/src/x.ts", "model": "m"})
+    problems = check_reproducibility(cfg, out)
+    assert any("revision drift" in p for p in problems)
+    assert judge_drift_check([8.0, 6.0], [8.0, 4.0]) == 1.0
+    assert judge_drift_check([8.0], []) == float("inf")
+
+
 def test_categorize():
     assert categorize(VerifyResult(True, True, True), True, False) == "none"
     assert categorize(VerifyResult(False, False, False), False, True) == "budget_exhausted"
