@@ -1,0 +1,19 @@
+{
+  "files": [
+    "server/src/agent/airports.ts",
+    "server/src/agent/context.ts",
+    "server/src/agent/dates.ts",
+    "server/src/agent/dispatch.ts",
+    "server/src/agent/loop.ts",
+    "server/src/agent/ollama.ts",
+    "server/src/agent/prompt.ts",
+    "server/src/config.ts",
+    "server/src/db/conversations.ts",
+    "server/src/db/mongo.ts",
+    "server/src/db/postgres.ts",
+    "server/src/db/queries/airports.ts",
+    "server/src/db/queries/bookings.ts",
+    "server/src/db/queries/flights.ts",
+    "server/src/db/queries/priceHistory.ts"
+  ]
+}

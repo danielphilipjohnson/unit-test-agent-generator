@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mini-Duolingo experiment config",
+  "type": "object",
+  "required": ["run_id", "target_repo", "target_revision", "file_set", "models", "judge"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "target_repo": {"type": "string", "description": "GitHub URL of the target repo"},
+    "target_revision": {"type": "string", "description": "Pinned commit SHA of the target repo"},
+    "file_set": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "prompt_version": {"type": "string", "default": "v1"},
+    "k": {"type": "integer", "minimum": 0, "default": 3, "description": "fix-loop retry budget"},
+    "temperature": {"type": "number", "default": 0.2},
+    "pilot_files": {"type": "integer", "default": 5},
+    "golden_files": {"type": "integer", "default": 15},
+    "budget_cap_usd": {"type": "number", "default": 25.0},
+    "verify_retry_cap": {"type": "integer", "default": 2},
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "provider", "version"],
+        "properties": {
+          "name": {"type": "string"},
+          "provider": {"enum": ["anthropic", "openai", "ollama"]},
+          "version": {"type": "string", "description": "exact pinned model version ID"},
+          "price_per_1k_prompt_usd": {"type": "number", "default": 0},
+          "price_per_1k_completion_usd": {"type": "number", "default": 0}
+        }
+      }
+    },
+    "judge": {
+      "type": "object",
+      "required": ["name", "provider", "version"],
+      "description": "fixed independent judge; must not appear in models"
+    }
+  }
+}

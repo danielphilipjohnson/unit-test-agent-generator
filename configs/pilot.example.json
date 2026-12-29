@@ -1,0 +1,59 @@
+{
+  "run_id": "pilot-2026-12-29",
+  "target_repo": "https://github.com/danielphilipjohnson/Flight-booking-agent",
+  "target_revision": "d48e2b6647024ecd1a11fb49ee1f61209d0bb517",
+  "file_set": [
+    "server/src/agent/airports.ts",
+    "server/src/agent/context.ts",
+    "server/src/agent/dates.ts",
+    "server/src/agent/dispatch.ts",
+    "server/src/agent/loop.ts",
+    "server/src/agent/ollama.ts",
+    "server/src/agent/prompt.ts",
+    "server/src/config.ts",
+    "server/src/db/conversations.ts",
+    "server/src/db/mongo.ts",
+    "server/src/db/postgres.ts",
+    "server/src/db/queries/airports.ts",
+    "server/src/db/queries/bookings.ts",
+    "server/src/db/queries/flights.ts",
+    "server/src/db/queries/priceHistory.ts"
+  ],
+  "prompt_version": "v1",
+  "k": 3,
+  "temperature": 0.2,
+  "pilot_files": 5,
+  "golden_files": 15,
+  "budget_cap_usd": 25.0,
+  "verify_retry_cap": 2,
+  "models": [
+    {
+      "name": "claude-sonnet",
+      "provider": "anthropic",
+      "version": "claude-sonnet-4-5-20250929",
+      "price_per_1k_prompt_usd": 0.003,
+      "price_per_1k_completion_usd": 0.015
+    },
+    {
+      "name": "gpt-4o-mini",
+      "provider": "openai",
+      "version": "gpt-4o-mini-2024-07-18",
+      "price_per_1k_prompt_usd": 0.00015,
+      "price_per_1k_completion_usd": 0.0006
+    },
+    {
+      "name": "gemma4-12b",
+      "provider": "ollama",
+      "version": "gemma4:12b",
+      "price_per_1k_prompt_usd": 0,
+      "price_per_1k_completion_usd": 0
+    }
+  ],
+  "judge": {
+    "name": "gpt-4o",
+    "provider": "openai",
+    "version": "gpt-4o-2024-08-06",
+    "price_per_1k_prompt_usd": 0.0025,
+    "price_per_1k_completion_usd": 0.01
+  }
+}
