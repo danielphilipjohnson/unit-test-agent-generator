@@ -54,11 +54,26 @@ def clone_target(repo_url: str, revision: str, dest: Path) -> None:
 
 
 def sync_pristine(ws: ScratchWorkspace, target_repo_local: str | Path) -> None:
-    """Copy the pinned target into both pristine and work trees."""
+    """Copy the pinned target into both pristine and work trees.
+
+    node_modules is not copied (too heavy); instead it is symlinked from
+    the target checkout so verify (tsc/eslint/vitest/stryker) can run in
+    the scratch workspace. The allow-list diff only compares real files,
+    and symlinks are not files, so this cannot trip the governance guard.
+    """
+    target_repo_local = Path(target_repo_local)
     for dest in (ws.pristine, ws.work):
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(target_repo_local, dest, ignore=shutil.ignore_patterns("node_modules", ".git", ".next"))
+    for rel in ("node_modules", "server/node_modules", "web/node_modules"):
+        src = target_repo_local / rel
+        if src.is_dir():
+            link = ws.work / rel
+            link.parent.mkdir(parents=True, exist_ok=True)
+            if link.is_symlink() or link.exists():
+                link.unlink()
+            link.symlink_to(src, target_is_directory=True)
 
 
 def _allowed(rel: Path) -> bool:
