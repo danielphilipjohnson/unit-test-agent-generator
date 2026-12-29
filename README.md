@@ -57,7 +57,7 @@ Target repo baseline (T01): Vitest (`npm run test:vitest`), ESLint
 (`npm run lint`), and Stryker (`npm run mutation`, config in
 `server/stryker.config.json`) were added alongside the existing tsx/node:test
 harnesses, which are unchanged. Pinned target revision:
-`d48e2b6647024ecd1a11fb49ee1f61209d0bb517`.
+`19805c2cf9fcf3c7170ad72b647dbb1578d336e9` (branch `vibe/test-baseline-67d199`, PR #72).
 
 Note: `@stryker-js/core` could not be installed from the sandbox registry
 mirror used during development; install it in the target environment with
