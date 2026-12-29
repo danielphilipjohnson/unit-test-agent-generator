@@ -100,7 +100,8 @@ def test_results_csv_roundtrip(tmp_path):
 
 def test_fixloop_stops_at_k(tmp_path):
     cfg = _cfg(tmp_path)
-    adapter = FakeAdapter(cfg.models[0])
+    distinct = [f"```ts\n// attempt {i}\ntest('x', () => {{}});\n```" for i in range(cfg.k + 1)]
+    adapter = FakeAdapter(cfg.models[0], outputs=distinct)
     failing = VerifyResult(False, False, False, error_log="boom")
     loop = run_fix_loop(adapter, cfg, "server/src/x.ts", "src", lambda t: failing)
     assert not loop.green and loop.attempts == cfg.k and adapter.calls == cfg.k + 1
