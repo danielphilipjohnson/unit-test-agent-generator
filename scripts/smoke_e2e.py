@@ -64,23 +64,8 @@ class StubAdapter:
         return 0.0
 
 
-_orig_sync = cli.sync_pristine
-
-
-def sync_with_node_modules(ws, target_repo_local):
-    _orig_sync(ws, target_repo_local)
-    for nm in ("node_modules", "server/node_modules", "web/node_modules"):
-        src = Path(target_repo_local) / nm
-        if src.exists():
-            link = ws.work / nm
-            if link.exists() or link.is_symlink():
-                link.unlink() if link.is_symlink() else None
-            os.symlink(src, link)
-
-
 def main() -> int:
     cli.get_adapter = lambda spec: StubAdapter(spec)
-    cli.sync_pristine = sync_with_node_modules
 
     cfg = load_experiment(Path(__file__).resolve().parent.parent / "configs" / "pilot.example.json")
     cfg = type(cfg)(**{**cfg.__dict__, "file_set": [FILE], "k": 1})

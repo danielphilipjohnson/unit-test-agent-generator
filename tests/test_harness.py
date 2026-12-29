@@ -162,6 +162,21 @@ def test_allowlist_guard(tmp_path):
     enforce_allowlist(ws)  # new test file is allowed
 
 
+def test_sync_pristine_symlinks_node_modules(tmp_path):
+    fake_target = tmp_path / "target"
+    (fake_target / "src").mkdir(parents=True)
+    (fake_target / "src" / "prod.ts").write_text("export const p = 1;")
+    (fake_target / "node_modules" / ".bin").mkdir(parents=True)
+    (fake_target / "node_modules" / ".bin" / "tsc").write_text("x")
+    ws = make_workspace(tmp_path, "r", "m", "f.ts", 0)
+    sync_pristine(ws, fake_target)
+    assert (ws.work / "node_modules").is_symlink()
+    assert not (ws.pristine / "node_modules").exists()
+    enforce_allowlist(ws)
+    (ws.work / "src" / "prod.test.ts").write_text("test")
+    enforce_allowlist(ws)
+
+
 def test_selector_finds_untested(tmp_path):
     repo = tmp_path / "repo"
     (repo / "server/src").mkdir(parents=True)

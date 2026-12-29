@@ -1,0 +1,45 @@
+{
+  "run_id": "pilot-ollama-2026-12-29",
+  "target_repo": "https://github.com/danielphilipjohnson/Flight-booking-agent",
+  "target_revision": "19805c2cf9fcf3c7170ad72b647dbb1578d336e9",
+  "file_set": [
+    "server/src/agent/airports.ts",
+    "server/src/agent/context.ts",
+    "server/src/agent/dates.ts",
+    "server/src/agent/dispatch.ts",
+    "server/src/agent/loop.ts",
+    "server/src/agent/ollama.ts",
+    "server/src/agent/prompt.ts",
+    "server/src/config.ts",
+    "server/src/db/conversations.ts",
+    "server/src/db/mongo.ts",
+    "server/src/db/postgres.ts",
+    "server/src/db/queries/airports.ts",
+    "server/src/db/queries/bookings.ts",
+    "server/src/db/queries/flights.ts",
+    "server/src/db/queries/priceHistory.ts"
+  ],
+  "prompt_version": "v1",
+  "k": 3,
+  "temperature": 0.2,
+  "pilot_files": 5,
+  "golden_files": 15,
+  "budget_cap_usd": 25.0,
+  "verify_retry_cap": 2,
+  "models": [
+    {
+      "name": "gemma4-12b",
+      "provider": "ollama",
+      "version": "gemma4:12b",
+      "price_per_1k_prompt_usd": 0,
+      "price_per_1k_completion_usd": 0
+    }
+  ],
+  "judge": {
+    "name": "ollama-judge",
+    "provider": "ollama",
+    "version": "llama3.1:8b",
+    "price_per_1k_prompt_usd": 0,
+    "price_per_1k_completion_usd": 0
+  }
+}
